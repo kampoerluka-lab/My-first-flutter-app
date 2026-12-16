@@ -22,9 +22,13 @@ class MyApp extends StatelessWidget {
           itemCount: 3,
           itemBuilder: (context, index) {
             final items = ['Phone', 'Laptop', 'Headphones'];
-            return ListTile(
-              leading: Icon(Icons.shopping_bag),
-              title: Text(items[index]),
+            return Row(
+              children: [
+                Icon(Icons.warning),
+                Expanded(
+                  child: Text('This is a very very very very very long text that will overflow the screen'),
+                ),
+              ],
             );
           },
         ),
