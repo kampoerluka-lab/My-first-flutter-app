@@ -14,9 +14,19 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),
-      home: const Scaffold(
-        body: Center(
-          child: ProfileCard(),
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('My Items'),
+        ),
+        body: ListView.builder(
+          itemCount: 3,
+          itemBuilder: (context, index) {
+            final items = ['Phone', 'Laptop', 'Headphones'];
+            return ListTile(
+              leading: Icon(Icons.shopping_bag),
+              title: Text(items[index]),
+            );
+          },
         ),
       ),
     );
